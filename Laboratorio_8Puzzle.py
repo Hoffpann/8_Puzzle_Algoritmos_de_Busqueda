@@ -51,7 +51,13 @@ class Puzzle8:
         # ---------------------------------------------------------
         # PASO 4 - Calcular nueva posición del hueco
         # ---------------------------------------------------------
-        
+        df,dc = movimientos[direccion]
+        nueva_fila = fila + df
+        nueva_col = col + dc
+        if nueva_fila < 0 or nueva_fila > 2 or nueva_col < 0 or nueva_col > 2:
+            return False
+
+
 
         # ---------------------------------------------------------
         # PASO 5 - Comprobar límites
