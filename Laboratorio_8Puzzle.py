@@ -54,9 +54,11 @@ class Puzzle8:
         movimientos = [
             'arriba', 'abajo', 'izquierda', 'derecha'
         ]
-
+        
         for movimiento in movimientos:
-            sucesores.append(self.mover(movimiento))
+            copia = Puzzle8(self.estado)
+            if copia.mover(movimiento):
+                sucesores.append(copia)
         return sucesores
 
 
@@ -77,8 +79,8 @@ print('\nDespués de mover el hueco a la derecha:')
 puzzle.mover('derecha')
 puzzle.mostrar()
 
-# Cuando tengas sucesores() funcionando, prueba:
-# print('\nSucesores:')
-# for sucesor in puzzle.sucesores():
-#     sucesor.mostrar()
-#     print()
+
+print('\nSucesores:')
+for sucesor in puzzle.sucesores():
+    sucesor.mostrar()
+    print()
