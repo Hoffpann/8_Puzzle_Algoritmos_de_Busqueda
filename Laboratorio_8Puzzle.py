@@ -7,33 +7,15 @@ import numpy as np
 class Puzzle8:
 
     def __init__(self, estado):
-        """
-        estado: lista de 9 valores que representa el tablero.
-        El valor 0 representa el hueco.
-        """
-
         # Convertimos la lista en una matriz 3x3
         self.estado = np.array(estado).reshape((3, 3))
 
 
     def mostrar(self):
-        """Muestra el tablero por pantalla."""
-
         print(self.estado)
 
 
     def mover(self, direccion):
-        """
-        Mueve el hueco en la dirección indicada.
-
-        direccion puede ser:
-            'arriba', 'abajo', 'izquierda', 'derecha'
-
-        Debe hacer que el tablero cambie únicamente si
-        el movimiento es válido.
-        """
-
-
         fila, col = np.where(self.estado == 0)
         fila = fila[0]
         col = col[0]
@@ -48,26 +30,17 @@ class Puzzle8:
 
         if direccion not in movimientos.keys():
             return False
-        # ---------------------------------------------------------
-        # PASO 4 - Calcular nueva posición del hueco
-        # ---------------------------------------------------------
+        
         df,dc = movimientos[direccion]
         nueva_fila = fila + df
         nueva_col = col + dc
+
         if nueva_fila < 0 or nueva_fila > 2 or nueva_col < 0 or nueva_col > 2:
             return False
 
-
-
-        # ---------------------------------------------------------
-        # PASO 5 - Comprobar límites
-        # ---------------------------------------------------------
-        # TODO
-
-        # ---------------------------------------------------------
-        # PASO 6 - Intercambiar hueco y ficha
-        # ---------------------------------------------------------
-        # TODO
+        self.estado[fila,col] = self.estado[nueva_fila,nueva_col]
+        self.estado[nueva_fila,nueva_col] = 0
+        return True     
 
 
     def sucesores(self):
@@ -83,13 +56,7 @@ class Puzzle8:
         ]
 
         for movimiento in movimientos:
-
-            # TODO
-            # 1. Crear una copia independiente
-            # 2. Aplicar el movimiento a la copia
-            # 3. Si es válido, guardar la copia
-            pass
-
+            sucesores.append(self.mover(movimiento))
         return sucesores
 
 
